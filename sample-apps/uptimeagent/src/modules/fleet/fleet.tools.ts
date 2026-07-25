@@ -43,8 +43,8 @@ export class FleetTools {
         machineId: 'engine-03',
         anomaly: true,
         severity: 'high',
-        triggeredSensors: [{ sensor: 'vibration', currentValue: 1.02, baselineMean: 0.2, zScore: 6.1, severity: 'high' }],
-        summary: 'engine-03 shows high severity anomalies in vibration, temperature, pressure, deviating from its own healthy baseline.'
+        triggeredSensors: [{ sensor: 'rotationalSpeed', unit: 'rpm', currentValue: 8255.3, baselineMean: 8138.4, zScore: 34.5, severity: 'high' }],
+        summary: 'engine-03 shows high severity anomalies in rotationalSpeed, pressure, temperature, deviating from its own healthy baseline.'
       }
     }
   })
@@ -77,9 +77,9 @@ export class FleetTools {
         atRisk: true,
         remainingCycles: 12,
         remainingDays: 12,
-        drivingSensor: 'vibration',
+        drivingSensor: 'rotationalSpeed',
         confidence: 'high',
-        summary: 'Based on the vibration trend, engine-03 is projected to reach critical failure risk in approximately 12 cycles (~12 days), with high confidence.'
+        summary: 'Based on the rotationalSpeed trend, engine-03 is projected to reach critical failure risk in approximately 12 cycles (~12 days), with high confidence.'
       }
     }
   })
@@ -115,8 +115,8 @@ export class FleetTools {
         machineId: 'engine-03',
         machineName: 'Engine 3',
         urgencyLevel: 'critical',
-        issueDescription: 'High severity anomalies in vibration, temperature, pressure.',
-        recommendedActions: ['Inspect and replace worn bearings; verify shaft alignment and blade balance.'],
+        issueDescription: 'High severity anomalies in rotationalSpeed, pressure, temperature.',
+        recommendedActions: ['Inspect drive-train and fuel control unit; recalibrate governor.'],
         estimatedRemainingLife: { cycles: 12, days: 12, confidence: 'high' }
       }
     }

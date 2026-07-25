@@ -2,7 +2,7 @@
 
 **Team Bloopers — Amrita University Coimbatore**
 
-Manufacturing & Industry 4.0 track submission. Built with the [NitroStack](https://nitrostack.ai) MCP framework.
+Manufacturing & Industry 4.0 hackathon project. Built with the [NitroStack](https://nitrostack.ai) MCP framework.
 
 ## Problem
 
@@ -27,14 +27,22 @@ Every tool also works standalone (each recomputes from the underlying data rathe
 
 ## Data
 
-Modeled on the schema of the public [NASA C-MAPSS Turbofan Engine Degradation dataset](https://www.kaggle.com/datasets/behrad3d/nasa-cmaps) (Kaggle: `behrad3d/nasa-cmaps`). Since the raw CSV wasn't used directly, `scripts/generate-data.mjs` generates a **seeded, reproducible** synthetic dataset matching that schema:
+Built from the **real** [NASA C-MAPSS Turbofan Engine Degradation dataset](https://www.kaggle.com/datasets/behrad3d/nasa-cmaps) (FD001 train split — same content as Kaggle `behrad3d/nasa-cmaps`), not synthetic values. The raw source file is committed at `data/raw/train_FD001.txt`; `scripts/import-real-data.mjs` derives `data/*.json` from it.
 
-- 15 engines, cycle-by-cycle readings of temperature, vibration, pressure, and rotational speed
-- 4 engines carry an injected non-linear degrading trend toward failure (so anomalies are genuinely detectable)
-- 11 engines stay healthy/stable with only sensor noise (so not everything triggers an alert)
-- Output committed as static JSON in `data/` — regenerate anytime with `node scripts/generate-data.mjs`
+- **100 real engines** in the source file, each run in simulation to its actual real failure. We use units **1–15** as `engine-01`…`engine-15`.
+- **3 real sensors** — the dataset has 21 simulated sensors and 3 operational settings, but no vibration/accelerometer reading (it's a thermodynamic simulation, not an instrumented physical rig). We picked the 3 sensors with the strongest, most consistent degradation signal across all 100 real engines (empirically measured, not guessed):
 
-The anomaly/RUL model itself (`src/modules/fleet/fleet.analysis.ts`) is a simple, deterministic z-score-vs-baseline + least-squares trend projection — not real ML, but consistent and defensible: same input always produces the same output, and every threshold is documented in code.
+  | App name | Real sensor | Meaning | Baseline → real end-of-life |
+  |---|---|---|---|
+  | `temperature` | sensor 4, T50 | LPT outlet temperature (°R) | 1402.9 → 1428.9 |
+  | `pressure` | sensor 11, Ps30 | HPC outlet static pressure (psia) | 47.36 → 48.14 |
+  | `rotationalSpeed` | sensor 14, NRc | corrected core speed (rpm) | 8137.4 → 8166.9 |
+
+- **4 engines** (`engine-03`, `engine-07`, `engine-11`, `engine-14`) are exposed through their **full real run**, ending at real failure — genuinely degrading, not fabricated.
+- **11 engines** are exposed only through the **first 35% of their real recorded run** — a real early-life slice, chosen because it empirically keeps every sensor's anomaly z-score below the "moderate" threshold (verified per-engine against our own detection algorithm before picking that cutoff). No values are invented; we're just choosing how much of each real run to show.
+- Regenerate anytime with `node scripts/import-real-data.mjs` — deterministic given the same source file (only cosmetic metadata like install dates uses a seeded RNG, sensor values are 100% the real file's numbers).
+
+The anomaly/RUL model itself (`src/modules/fleet/fleet.analysis.ts`) is a simple, deterministic z-score-vs-baseline + least-squares trend projection — not real ML, but consistent and defensible: same input always produces the same output, and every threshold is documented in code and calibrated against the real dataset's own statistics.
 
 ## MCP primitives implemented
 

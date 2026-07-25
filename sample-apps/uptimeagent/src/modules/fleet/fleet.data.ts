@@ -1,7 +1,7 @@
 /**
  * Data access for the fleet monitoring module.
  *
- * Reads the synthetic dataset from ./data (project root, not src/) via
+ * Reads the dataset from ./data (project root, not src/) via
  * process.cwd(), mirroring the uploads/ pattern already used by
  * calculator.tools.ts. This works identically in `npm run dev` and in a
  * built/deployed server, since both run from the project root.
@@ -13,14 +13,16 @@ import type { Machine, SensorHistory, MaintenanceEntry, SensorName, SensorSpec }
 
 /**
  * Baseline operating point, noise, degradation direction, and critical
- * threshold for each sensor. Must stay in sync with SENSOR_SPECS in
- * scripts/generate-data.mjs, which is what actually generated the dataset.
+ * threshold for each sensor. These are empirically derived from the real
+ * NASA C-MAPSS FD001 dataset (see scripts/import-real-data.mjs) — the
+ * fleet-wide early-life mean/std across all 100 real engines, and a
+ * critical threshold near the observed real end-of-life mean for each
+ * sensor. All three sensors trend upward toward failure in this dataset.
  */
 export const SENSOR_SPECS: Record<SensorName, SensorSpec> = {
-  temperature: { unit: 'degF', baselineMean: 640, baselineStd: 3, direction: 'increase', criticalThreshold: 700 },
-  vibration: { unit: 'g', baselineMean: 0.2, baselineStd: 0.03, direction: 'increase', criticalThreshold: 1.0 },
-  pressure: { unit: 'psi', baselineMean: 560, baselineStd: 4, direction: 'decrease', criticalThreshold: 500 },
-  rotationalSpeed: { unit: 'rpm', baselineMean: 8400, baselineStd: 30, direction: 'decrease', criticalThreshold: 7500 }
+  temperature: { unit: 'degR', baselineMean: 1402.9, baselineStd: 4.4, direction: 'increase', criticalThreshold: 1430 },
+  pressure: { unit: 'psia', baselineMean: 47.36, baselineStd: 0.14, direction: 'increase', criticalThreshold: 48.2 },
+  rotationalSpeed: { unit: 'rpm', baselineMean: 8137.4, baselineStd: 7.4, direction: 'increase', criticalThreshold: 8170 }
 };
 
 let fleetCache: Machine[] | null = null;

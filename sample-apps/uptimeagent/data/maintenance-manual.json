@@ -2,7 +2,7 @@
   {
     "faultType": "overheating",
     "triggerSensor": "temperature",
-    "description": "Elevated turbine/engine temperature indicating cooling system degradation or combustion inefficiency.",
+    "description": "LPT outlet temperature (T50) elevated above baseline, indicating turbine/combustion efficiency loss as the engine ages.",
     "severityGuidance": {
       "low": "Log observation; re-check within 30 days.",
       "moderate": "Schedule cooling system and thermocouple inspection within 7 days.",
@@ -12,33 +12,21 @@
     "estimatedRepairHours": 8
   },
   {
-    "faultType": "abnormal_vibration",
-    "triggerSensor": "vibration",
-    "description": "Vibration levels above baseline, typically caused by bearing wear, shaft imbalance, or blade damage.",
-    "severityGuidance": {
-      "low": "Log observation; re-check within 30 days.",
-      "moderate": "Schedule bearing and shaft alignment inspection within 7 days.",
-      "high": "Immediate shutdown recommended; inspect bearings, shaft alignment, and blades for damage."
-    },
-    "recommendedAction": "Inspect and replace worn bearings; verify shaft alignment and blade balance.",
-    "estimatedRepairHours": 10
-  },
-  {
-    "faultType": "pressure_loss",
+    "faultType": "pressure_rise",
     "triggerSensor": "pressure",
-    "description": "Falling discharge pressure indicating compressor seal leakage or blade fouling/erosion.",
+    "description": "HPC outlet static pressure (Ps30) rising above baseline, consistent with reduced downstream flow capacity from blade fouling, erosion, or partial restriction in later compressor/turbine stages.",
     "severityGuidance": {
       "low": "Log observation; re-check within 30 days.",
       "moderate": "Schedule seal and compressor inspection within 7 days.",
-      "high": "Immediate shutdown recommended; inspect seals and compressor stages for leakage or erosion."
+      "high": "Immediate shutdown recommended; inspect seals and compressor stages for fouling or erosion."
     },
-    "recommendedAction": "Replace worn seals; clean or repair compressor blades.",
+    "recommendedAction": "Inspect and clean compressor stages; check for seal wear and downstream restriction.",
     "estimatedRepairHours": 12
   },
   {
     "faultType": "speed_instability",
     "triggerSensor": "rotationalSpeed",
-    "description": "Declining or unstable rotational speed indicating drive-train or fuel control degradation.",
+    "description": "Corrected core speed (NRc) elevated above baseline, consistent with the engine's fuel control compensating for reduced compressor efficiency by spinning the core faster to maintain required thrust.",
     "severityGuidance": {
       "low": "Log observation; re-check within 30 days.",
       "moderate": "Schedule drive-train and fuel control inspection within 7 days.",

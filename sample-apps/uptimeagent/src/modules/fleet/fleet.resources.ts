@@ -10,7 +10,7 @@ export class FleetResources {
     examples: {
       response: {
         machines: [
-          { id: 'engine-03', name: 'Engine 3', type: 'Turbofan Engine - CF-Series Analog', installDate: '2023-02-14', status: 'degraded', totalCyclesLogged: 187 }
+          { id: 'engine-03', name: 'Engine 3', type: 'Turbofan Engine - CF-Series Analog', installDate: '2023-02-14', status: 'critical', totalCyclesLogged: 179, sourceDataset: 'NASA C-MAPSS FD001', realUnitNumber: 3 }
         ]
       }
     }
@@ -31,11 +31,11 @@ export class FleetResources {
   @Resource({
     uri: 'fleet://sensor-history',
     name: 'Sensor History',
-    description: 'Cycle-by-cycle sensor readings (temperature, vibration, pressure, rotationalSpeed) for every machine in the fleet, keyed by machine id.',
+    description: 'Cycle-by-cycle sensor readings (temperature, pressure, rotationalSpeed — real NASA C-MAPSS FD001 sensor values) for every machine in the fleet, keyed by machine id.',
     mimeType: 'application/json',
     examples: {
       response: {
-        'engine-01': [{ cycle: 1, timestamp: '2025-12-18T00:00:00.000Z', temperature: 639.18, vibration: 0.18, pressure: 568.95, rotationalSpeed: 8390.27 }]
+        'engine-01': [{ cycle: 1, timestamp: '2026-01-29T00:00:00.000Z', temperature: 1398.13, pressure: 47.14, rotationalSpeed: 8138.4 }]
       }
     }
   })
@@ -60,7 +60,7 @@ export class FleetResources {
     examples: {
       response: {
         entries: [
-          { faultType: 'abnormal_vibration', triggerSensor: 'vibration', recommendedAction: 'Inspect and replace worn bearings; verify shaft alignment and blade balance.' }
+          { faultType: 'speed_instability', triggerSensor: 'rotationalSpeed', recommendedAction: 'Inspect drive-train and fuel control unit; recalibrate governor.' }
         ]
       }
     }

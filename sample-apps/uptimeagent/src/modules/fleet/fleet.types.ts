@@ -2,7 +2,7 @@
  * Shared type definitions for the fleet monitoring module.
  */
 
-export type SensorName = 'temperature' | 'vibration' | 'pressure' | 'rotationalSpeed';
+export type SensorName = 'temperature' | 'pressure' | 'rotationalSpeed';
 
 export type Severity = 'none' | 'low' | 'moderate' | 'high';
 
@@ -15,14 +15,20 @@ export interface Machine {
   installDate: string;
   status: MachineStatus;
   totalCyclesLogged: number;
+  /** Which real dataset this machine's readings were sourced from. */
+  sourceDataset?: string;
+  /** Unit number in the source NASA C-MAPSS FD001 file, for traceability. */
+  realUnitNumber?: number;
 }
 
 export interface SensorReading {
   cycle: number;
   timestamp: string;
+  /** Sensor 4 (T50) - LPT outlet temperature, degR. */
   temperature: number;
-  vibration: number;
+  /** Sensor 11 (Ps30) - HPC outlet static pressure, psia. */
   pressure: number;
+  /** Sensor 14 (NRc) - corrected core speed, rpm. */
   rotationalSpeed: number;
 }
 
