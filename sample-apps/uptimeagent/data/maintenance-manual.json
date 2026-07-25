@@ -1,0 +1,50 @@
+[
+  {
+    "faultType": "overheating",
+    "triggerSensor": "temperature",
+    "description": "Elevated turbine/engine temperature indicating cooling system degradation or combustion inefficiency.",
+    "severityGuidance": {
+      "low": "Log observation; re-check within 30 days.",
+      "moderate": "Schedule cooling system and thermocouple inspection within 7 days.",
+      "high": "Immediate shutdown recommended; inspect cooling passages, seals, and combustor for damage."
+    },
+    "recommendedAction": "Inspect and service cooling system; check thermocouples and combustor liner for wear.",
+    "estimatedRepairHours": 8
+  },
+  {
+    "faultType": "abnormal_vibration",
+    "triggerSensor": "vibration",
+    "description": "Vibration levels above baseline, typically caused by bearing wear, shaft imbalance, or blade damage.",
+    "severityGuidance": {
+      "low": "Log observation; re-check within 30 days.",
+      "moderate": "Schedule bearing and shaft alignment inspection within 7 days.",
+      "high": "Immediate shutdown recommended; inspect bearings, shaft alignment, and blades for damage."
+    },
+    "recommendedAction": "Inspect and replace worn bearings; verify shaft alignment and blade balance.",
+    "estimatedRepairHours": 10
+  },
+  {
+    "faultType": "pressure_loss",
+    "triggerSensor": "pressure",
+    "description": "Falling discharge pressure indicating compressor seal leakage or blade fouling/erosion.",
+    "severityGuidance": {
+      "low": "Log observation; re-check within 30 days.",
+      "moderate": "Schedule seal and compressor inspection within 7 days.",
+      "high": "Immediate shutdown recommended; inspect seals and compressor stages for leakage or erosion."
+    },
+    "recommendedAction": "Replace worn seals; clean or repair compressor blades.",
+    "estimatedRepairHours": 12
+  },
+  {
+    "faultType": "speed_instability",
+    "triggerSensor": "rotationalSpeed",
+    "description": "Declining or unstable rotational speed indicating drive-train or fuel control degradation.",
+    "severityGuidance": {
+      "low": "Log observation; re-check within 30 days.",
+      "moderate": "Schedule drive-train and fuel control inspection within 7 days.",
+      "high": "Immediate shutdown recommended; inspect drive-train, governor, and fuel control unit."
+    },
+    "recommendedAction": "Inspect drive-train and fuel control unit; recalibrate governor.",
+    "estimatedRepairHours": 9
+  }
+]

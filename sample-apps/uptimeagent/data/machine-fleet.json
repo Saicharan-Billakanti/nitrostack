@@ -1,0 +1,122 @@
+[
+  {
+    "id": "engine-01",
+    "name": "Engine 1",
+    "type": "Turbofan Engine - GE9X-Class Analog",
+    "installDate": "2024-01-31",
+    "status": "operational",
+    "totalCyclesLogged": 220
+  },
+  {
+    "id": "engine-02",
+    "name": "Engine 2",
+    "type": "Turbofan Engine - Trent-Class Analog",
+    "installDate": "2022-04-26",
+    "status": "operational",
+    "totalCyclesLogged": 254
+  },
+  {
+    "id": "engine-03",
+    "name": "Engine 3",
+    "type": "Turbofan Engine - CF-Series Analog",
+    "installDate": "2025-08-18",
+    "status": "critical",
+    "totalCyclesLogged": 187
+  },
+  {
+    "id": "engine-04",
+    "name": "Engine 4",
+    "type": "Turbofan Engine - GE9X-Class Analog",
+    "installDate": "2023-08-17",
+    "status": "operational",
+    "totalCyclesLogged": 183
+  },
+  {
+    "id": "engine-05",
+    "name": "Engine 5",
+    "type": "Turbofan Engine - Trent-Class Analog",
+    "installDate": "2025-08-27",
+    "status": "operational",
+    "totalCyclesLogged": 208
+  },
+  {
+    "id": "engine-06",
+    "name": "Engine 6",
+    "type": "Turbofan Engine - CF-Series Analog",
+    "installDate": "2024-11-12",
+    "status": "operational",
+    "totalCyclesLogged": 183
+  },
+  {
+    "id": "engine-07",
+    "name": "Engine 7",
+    "type": "Turbofan Engine - GE9X-Class Analog",
+    "installDate": "2023-11-25",
+    "status": "critical",
+    "totalCyclesLogged": 242
+  },
+  {
+    "id": "engine-08",
+    "name": "Engine 8",
+    "type": "Turbofan Engine - Trent-Class Analog",
+    "installDate": "2023-11-20",
+    "status": "operational",
+    "totalCyclesLogged": 212
+  },
+  {
+    "id": "engine-09",
+    "name": "Engine 9",
+    "type": "Turbofan Engine - CF-Series Analog",
+    "installDate": "2023-05-28",
+    "status": "operational",
+    "totalCyclesLogged": 177
+  },
+  {
+    "id": "engine-10",
+    "name": "Engine 10",
+    "type": "Turbofan Engine - GE9X-Class Analog",
+    "installDate": "2023-02-27",
+    "status": "operational",
+    "totalCyclesLogged": 187
+  },
+  {
+    "id": "engine-11",
+    "name": "Engine 11",
+    "type": "Turbofan Engine - Trent-Class Analog",
+    "installDate": "2023-06-04",
+    "status": "critical",
+    "totalCyclesLogged": 185
+  },
+  {
+    "id": "engine-12",
+    "name": "Engine 12",
+    "type": "Turbofan Engine - CF-Series Analog",
+    "installDate": "2025-07-02",
+    "status": "operational",
+    "totalCyclesLogged": 162
+  },
+  {
+    "id": "engine-13",
+    "name": "Engine 13",
+    "type": "Turbofan Engine - GE9X-Class Analog",
+    "installDate": "2025-06-24",
+    "status": "operational",
+    "totalCyclesLogged": 241
+  },
+  {
+    "id": "engine-14",
+    "name": "Engine 14",
+    "type": "Turbofan Engine - Trent-Class Analog",
+    "installDate": "2025-06-04",
+    "status": "critical",
+    "totalCyclesLogged": 201
+  },
+  {
+    "id": "engine-15",
+    "name": "Engine 15",
+    "type": "Turbofan Engine - CF-Series Analog",
+    "installDate": "2025-10-29",
+    "status": "operational",
+    "totalCyclesLogged": 160
+  }
+]
